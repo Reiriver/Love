@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tangled Monthsary Adventure</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-black overflow-hidden"><div id="app"></div><script>
+const maps = [
+  {
+    name: "Flower Valley",
+    tulips: 10,
+    message: "I waited here hoping you'd find your first tulips. Every flower reminds me of you.",
+    bg: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop"
+  },
+  {
+    name: "Lantern Woods",
+    tulips: 10,
+    message: "Even in the dark, you always make everything feel warm and bright.",
+    bg: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200&auto=format&fit=crop"
+  },
+  {
+    name: "Golden Tower",
+    tulips: 10,
+    message: "If I could relive every memory with you, I'd still choose you every single time.",
+    bg: "https://images.unsplash.com/photo-1511497584788-876760111969?q=80&w=1200&auto=format&fit=crop"
+  },
+  {
+    name: "Royal Meadow",
+    tulips: 9,
+    message: "You are my favorite adventure and my safest place at the same time.",
+    bg: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop"
+  },
+  {
+    name: "Hidden River",
+    tulips: 10,
+    message: "One more place left... and one last surprise waiting for you.",
+    bg: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?q=80&w=1200&auto=format&fit=crop"
+  }
+];
+
+let currentMap = 0;
+let tulips = 0;
+let visited = [];
+let loggedIn = false;
+let unlocked = false;
+
+function renderLogin() {
+  document.getElementById('app').innerHTML = `
+  <div class="min-h-screen flex items-center justify-center bg-gradient-to-b from-yellow-100 to-pink-100 p-6">
+    <div class="bg-white/90 rounded-3xl p-10 max-w-md w-full shadow-2xl border border-yellow-200">
+      <h1 class="text-4xl font-bold text-center text-yellow-700 mb-2">Tangled Adventure</h1>
+      <p class="text-center text-gray-600 mb-8">A Monthsary Game Gift ✨</p>
+
+      <input id="email" placeholder="Email" class="w-full p-4 rounded-2xl border mb-4" />
+      <input id="password" type="password" placeholder="Password" class="w-full p-4 rounded-2xl border mb-4" />
+
+      <button onclick="login()" class="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-4 rounded-2xl">
+        Enter the Kingdom ✨
+      </button>
+
+      <p id="error" class="text-red-500 text-center mt-4"></p>
+    </div>
+  </div>
+  `;
+}
+
+function login() {
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+
+  if(email === 'crizel' && password === 'iloveyousomuch41122') {
+    loggedIn = true;
+    renderGame();
+  } else {
+    document.getElementById('error').innerText = 'Wrong destiny password ✨';
+  }
+}
+
+function collectTulips() {
+  if(!visited.includes(currentMap)) {
+    visited.push(currentMap);
+    tulips += maps[currentMap].tulips;
+
+    if(tulips >= 49) {
+      unlocked = true;
+      renderEnding();
+      return;
+    }
+  }
+
+  renderGame();
+}
+
+function renderEnding() {
+  document.getElementById('app').innerHTML = `
+  <div class="min-h-screen bg-cover bg-center flex items-center justify-center p-8"
+    style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop')">
+
+    <div class="bg-black/60 backdrop-blur-md text-white rounded-3xl p-10 max-w-2xl text-center shadow-2xl border border-yellow-200">
+      <h1 class="text-5xl font-bold mb-6 text-yellow-200">The Lantern Lake ✨</h1>
+
+      <p class="text-xl leading-relaxed mb-6">
+        You found every tulip across the kingdom.<br>
+        Every flower became a key because every memory with you matters to me.
+      </p>
+
+      <p class="text-3xl font-bold text-pink-300 mb-4">Happy Monthsary ❤️</p>
+
+      <p class="italic text-xl mb-8">“And at last I see the light...”</p>
+
+      <div class="text-6xl animate-pulse">🏮🏮🏮</div>
+    </div>
+  </div>
+  `;
+}
+
+function renderGame() {
+  const map = maps[currentMap];
+
+  document.getElementById('app').innerHTML = `
+  <div class="min-h-screen bg-cover bg-center"
+    style="background-image:url('${map.bg}')">
+
+    <div class="min-h-screen bg-black/50 text-white p-6">
+      <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-6">
+
+        <div class="w-full lg:w-80 bg-white/10 backdrop-blur-md rounded-3xl p-6 border border-white/20 shadow-2xl">
+          <h2 class="text-3xl font-bold mb-4 text-yellow-200">Crizel ✨</h2>
+
+          <img
+            src="https://i.imgur.com/6VBx3io.jpeg"
+            class="w-full h-[500px] object-cover rounded-3xl border-4 border-yellow-300 shadow-2xl mb-4"
+          />
+
+          <div class="bg-yellow-100 text-black rounded-2xl p-4 mb-4">
+            <p class="font-bold text-lg">Legendary Item</p>
+            <p class="text-xl">🌞 Sundrop Flower</p>
+            <p class="text-sm mt-1">A magical flower glowing with golden healing power.</p>
+          </div>
+
+          <div class="bg-pink-100 text-black rounded-2xl p-4">
+            <p class="font-bold text-lg">Tulips Collected</p>
+            <p class="text-4xl">🌷 ${tulips}/49</p>
+          </div>
+        </div>
+
+        <div class="flex-1 bg-black/40 rounded-3xl p-6 border border-white/20 shadow-2xl">
+
+          <div class="flex flex-wrap gap-3 mb-6">
+            ${maps.map((m, i) => `
+              <button
+                onclick="changeMap(${i})"
+                class="px-5 py-3 rounded-2xl font-bold transition ${currentMap === i ? 'bg-yellow-400 text-black' : 'bg-white/10 hover:bg-white/20'}">
+                ${m.name}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="bg-black/40 rounded-3xl p-8 border border-yellow-200 min-h-[600px] flex flex-col justify-between">
+
+            <div>
+              <h1 class="text-5xl font-bold mb-4 text-yellow-200">${map.name}</h1>
+
+              <p class="text-lg mb-8 max-w-2xl leading-relaxed">
+                Explore this magical kingdom inspired by floating lanterns,
+                glowing flowers, and adventures made with love.
+              </p>
+
+              <div class="bg-white/10 rounded-3xl p-6 border border-white/20">
+                <h2 class="text-3xl font-bold mb-3">NPC: You ❤️</h2>
+                <p class="text-xl italic">“${map.message}”</p>
+              </div>
+            </div>
+
+            <div>
+              <button onclick="collectTulips()"
+                class="bg-pink-500 hover:bg-pink-600 transition px-8 py-4 rounded-2xl font-bold text-2xl shadow-xl mt-8">
+                Collect Tulips 🌷
+              </button>
+
+              <div class="mt-6 bg-yellow-200 text-black p-4 rounded-2xl font-semibold shadow-xl text-lg">
+                ${visited.includes(currentMap)
+                  ? 'You already collected the tulips here 🌷'
+                  : `This area contains ${map.tulips} magical tulips.`}
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  `;
+}
+
+function changeMap(index) {
+  currentMap = index;
+  renderGame();
+}
+
+renderLogin();
+</script></body>
+</html>
